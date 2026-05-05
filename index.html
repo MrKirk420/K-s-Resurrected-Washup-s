@@ -1,0 +1,302 @@
+A<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>☣ OUTBREAK | WASHUP RECOVERY NETWORK ☣</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Courier+Prime:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.85)), url('https://cdn.discordapp.com/attachments/1491767075524444252/1494748837540135132/ZOMBOUND_PIC.PNG?ex=69e3bcd5&is=69e26b55&hm=737d1236517c3a4bf7242a0a8fa9693454aa6b20d5ad9e8a3b745579aa75e1af&') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Courier Prime', monospace;
+            color: #c9ffd1;
+            line-height: 1.5;
+        }
+
+        /* EPIC HEADER */
+        .header {
+            text-align: center;
+            padding: 50px 20px 40px;
+            background: rgba(10, 0, 0, 0.92);
+            border-bottom: 6px solid #ff1a1a;
+            box-shadow: 0 0 40px rgba(255, 30, 30, 0.6);
+            position: relative;
+        }
+
+            .header h1 {
+                font-family: 'Creepster', cursive;
+                font-size: 52px;
+                margin: 0;
+                color: #ff2222;
+                text-shadow: 0 0 20px #ff0000, 0 0 40px #8b0000;
+                letter-spacing: 6px;
+            }
+
+            .header p {
+                margin: 15px 0 0;
+                font-size: 18px;
+                color: #ff9b9b;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+            }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 95%;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 40px 30px;
+            background: rgba(8, 12, 10, 0.92);
+            border: 2px solid #ff4444;
+            box-shadow: 0 0 50px rgba(255, 60, 60, 0.35);
+            border-radius: 8px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 18px;
+            color: #ffdddd;
+        }
+
+        /* VEHICLE GRID */
+        #vehicleList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .vehicle {
+            background: rgba(20, 5, 5, 0.85);
+            border: 2px solid #2aff7a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+            .vehicle:hover {
+                transform: translateY(-12px) scale(1.03);
+                border-color: #ff4444;
+                box-shadow: 0 15px 35px rgba(255, 40, 40, 0.5);
+            }
+
+        .img-frame {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .img-frame img {
+                width: 100%;
+                height: 220px;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+                filter: contrast(1.15) saturate(0.75);
+            }
+
+        .vehicle:hover .img-frame img {
+            transform: scale(1.08);
+        }
+
+        .img-frame::after {
+            content: "☣ RECOVERED FROM INFECTED ZONE ☣";
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: #ff6666;
+            font-size: 11px;
+            padding: 4px 14px;
+            border: 1px solid #ff2222;
+            letter-spacing: 2px;
+        }
+
+        .vehicle-content {
+            padding: 20px;
+        }
+
+        .vehicle h3 {
+            margin: 0 0 12px 0;
+            color: #ffffff;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        .vehicle p {
+            margin: 8px 0;
+            color: #aaffcc;
+        }
+
+        .price {
+            font-size: 20px;
+            color: #ffdd44;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 18px;
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-radius: 4px;
+        }
+
+            .tag.available {
+                background: #00220f;
+                border: 2px solid #00ff88;
+                color: #9cffb0;
+            }
+
+            .tag.sold {
+                background: #2a0a0a;
+                border: 2px solid #ff4444;
+                color: #ff9999;
+            }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+            color: #ff8888;
+            margin-top: 50px;
+        }
+
+        .warning {
+            color: #ff2222;
+            font-size: 15px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>☣ K'S RESURRECTED WASHUP'S ☣</h1>
+        <p>WASHUP RECOVERY NETWORK • VEHICLE TRADING POST</p>
+    </div>
+
+    <div class="container">
+        <div class="intro">
+            <p>
+                Scavenged vehicles are recovered from infected zones.<br>
+            </p>
+        </div>
+
+        <div id="vehicleList"></div>
+
+        <footer>
+            <p class="warning">⚠️ ALL WASHUP TRADES MUST BE DONE IN PERSON ⚠️</p>
+            <p>STAY ALIVE • STAY MOVING • STAY QUIET</p>
+        </footer>
+    </div>
+
+    <script>
+        const vehicles = [
+            {
+                name: "DEATHBIKE2",
+                desc: "V12 • Turbo • AWD • Ceramic Brakes • Slicks",
+                status: "AVAILABLE",
+                price: "$150K",
+                image: "https://cdn.discordapp.com/attachments/1494738668735172628/1501358804267307028/DEATHBIKE2.jpg?ex=69fbc8d8&is=69fa7758&hm=dc741931e7869c2252925a8f2f67095bdad9eaebeaa0694f19d2dc91822dcb3a&"
+            },
+            {
+                name: "BUFFALOH",
+                desc: "V12 • Turbo • AWD • Slicks",
+                status: "AVAILABLE",
+                price: "$100K",
+                image: "https://cdn.discordapp.com/attachments/1494738668735172628/1501358803713523723/BUFFALOH.PNG?ex=69fbc8d8&is=69fa7758&hm=3732e58882c454bce01830fa7f98e42e0cf5f3f47eb208d8c0e3566e02a97a71&"
+            },
+            {
+                name: "LANCER",
+                desc: "V12 • Turbo • AWD • Ceramic Brakes • Slicks",
+                status: "AVAILABLE",
+                price: "$150K",
+                image: "https://cdn.discordapp.com/attachments/1494738668735172628/1501358805483655330/LANCER.jpg?ex=69fbc8d9&is=69fa7759&hm=0e0ccf20bfd5806db7eb689f0047808dbef6ac2bac1344495f431bb5e70de15a&"
+            },
+            {
+                name: "SULTAN3",
+                desc: "V12 • Turbo • AWD • Ceramic Brakes • Slicks",
+                status: "AVAILABLE",
+                price: "$120K",
+                image: "https://cdn.discordapp.com/attachments/1494738668735172628/1501358807639654592/SULTAN3.PNG?ex=69fbc8d9&is=69fa7759&hm=66f1f4c3765d7c959adc125f7105c71ce6c5b785cee367e091b9aed9045344cf&"
+            },
+            {
+                name: "POLDORAPW",
+                desc: "NO-UPGRADES",
+                status: "AVAILABLE",
+                price: "$50K",
+                image: "https://cdn.discordapp.com/attachments/1494738668735172628/1501358806423044116/POLDORAPW.PNG?ex=69fbc8d9&is=69fa7759&hm=390129db67bc7445b7186b0dfd78d8d67655544eb0c946440c02212a13321406&"
+            },
+            {
+                name: "PANTHER",
+                desc: "V12 • Turbo • AWD • Ceramic Brakes • Slicks",
+                status: "AVAILABLE",
+                price: "$150K",
+                image: "https://cdn.discordapp.com/attachments/1494738668735172628/1501358805915537558/PANTHER.jpg?ex=69fbc8d9&is=69fa7759&hm=5d9e78b170e44ef5ec95913c583ea00e4628e705b8b4af199756379d999f0f72&"
+            },
+            {
+                name: "DUNE",
+                desc: "V12 • Turbo • AWD • Ceramic Brakes • Slicks",
+                status: "AVAILABLE",
+                price: "$70K",
+                image: "https://cdn.discordapp.com/attachments/1494738668735172628/1501360246092988577/DUNE.jpg?ex=69fbca30&is=69fa78b0&hm=b529d291e91da8112e11b7e3df77752d075cf898f3b464170884931bf9332d29&"
+            },
+            {
+                name: "RLOADER2",
+                desc: "V12 • Turbo • AWD • Ceramic Brakes • Slicks",
+                status: "AVAILABLE",
+                price: "$100K",
+                image: "https://cdn.discordapp.com/attachments/1494738668735172628/1501358807039742092/RLOADER2.PNG?ex=69fbc8d9&is=69fa7759&hm=9fc82aee4c29c5a129ddd2df9424ca9c3f156945a9b06481a5c51ef73eec34b5&"
+            },
+            {
+                name: "GAUNTLET4",
+                desc: "V12 • Turbo • AWD • Ceramic Brakes",
+                status: "AVAILABLE",
+                price: "$100K",
+                image: "https://cdn.discordapp.com/attachments/1494738668735172628/1501358804875608125/GAUNTLET4.PNG?ex=69fbc8d8&is=69fa7758&hm=5157a9bc7c10f2855802479a111d6c73a500a5f364723b9fab4b8b18fa6a41b4&"
+            },
+            {
+                name: "TERMINUSPW",
+                desc: "NO-UPGRADES",
+                status: "AVAILABLE",
+                price: "$50K",
+                image: "https://cdn.discordapp.com/attachments/1494738668735172628/1501358808214278174/TERMINUSPW.PNG?ex=69fbc8d9&is=69fa7759&hm=2b4f28a2647bc81b8ac68f4d76d76cd50c710b0787ead6c5cd1039d9f6040fb0&"
+            }
+        ];
+
+        const list = document.getElementById("vehicleList");
+
+        vehicles.forEach(v => {
+            const div = document.createElement("div");
+            div.className = "vehicle";
+
+            const statusClass = v.status === "AVAILABLE" ? "tag available" : "tag sold";
+
+            div.innerHTML = `
+                    <div class="img-frame">
+                        <img src="${v.image}" alt="${v.name}">
+                    </div>
+                    <div class="vehicle-content">
+                        <h3>☣ ${v.name}</h3>
+                        <p><strong>RECOVERY NOTES:</strong> ${v.desc}</p>
+                        <p class="price">PRICE: ${v.price}</p>
+                        <span class="${statusClass}">${v.status}</span>
+                    </div>
+                `;
+
+            list.appendChild(div);
+        });
+    </script>
+
+</body>
+</html>
